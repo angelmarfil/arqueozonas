@@ -18,7 +18,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@lightgallery/react": "^3.0.0",
     "@pagefind/component-ui": "^1.5.2",
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "astro-icon": "^1.2.0",
     "astro-pagefind": "^2.0.1",
@@ -28,7 +28,7 @@
     "lightgallery": "^3.0.0",
     "preact": "^11.0.1",
     "supercluster": "9.1.0",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@iconify-json/boxicons": "^1.2.0",
