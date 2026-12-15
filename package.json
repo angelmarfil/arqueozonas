@@ -34,7 +34,7 @@
     "@iconify-json/boxicons": "^1.2.0",
     "@tailwindcss/typography": "^0.5.20",
     "@types/geojson": "^7946.0.16",
-    "@types/leaflet": "^1.9.22",
+    "@types/leaflet": "^1.9.23",
     "daisyui": "^5.8.3",
     "wrangler": "^4.152.0"
   }
