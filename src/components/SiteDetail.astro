@@ -9,7 +9,7 @@ import SiteGallery from "./SiteGallery.astro";
 import SiteModels from "./SiteModels.astro";
 import TourProviderBadge from "./TourProviderBadge.astro";
 import ZoneMap from "./ZoneMap";
-import { getPlaceLangs, getPlaceSummary, getSiteCover, getSiteGallery, getSiteModels, getSiteSocialImage, getSiteMuseums, getSiteState, getSiteTours, getSlug, getTourProviders } from "../i18n/content";
+import { getGuideUrl, getPlaceLangs, getPlaceSummary, getSiteCover, getSiteGallery, getSiteModels, getSiteMuseums, getSiteSocialImage, getSiteState, getSiteTours, getSlug, getTourProviders } from "../i18n/content";
 import { getLangFromUrl, getMapLabels, useTranslatedPath, useTranslations } from "../i18n/utils";
 
 interface Props {
@@ -58,7 +58,7 @@ if (guide) {
   actions.push({
     label: guide === lang ? t("site.guide.download") : `${t("site.guide.download")} (${t(`language.${guide}`)})`,
     icon: "boxicons:arrow-in-down-square-half",
-    href: `/guides/${guide}/${getSlug(site)}.pdf`,
+    href: getGuideUrl(guide, getSlug(site)),
     variant: "btn-primary",
     external: true,
   });

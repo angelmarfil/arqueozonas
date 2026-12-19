@@ -1,5 +1,5 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { IMAGE_TRANSFORMS, R2_PUBLIC_URL } from 'astro:env/server';
+import { IMAGE_TRANSFORMS, R2_FILES_URL, R2_PUBLIC_URL } from 'astro:env/server';
 import { visitorAliases } from '../lib/visitor-aliases';
 import { matchVisitorRecords } from '../lib/visitor-matching';
 import { defaultLang, type Lang } from './ui';
@@ -108,6 +108,10 @@ export function getImageUrl(key: string, width?: number) {
 			? `cdn-cgi/image/width=${width},fit=scale-down,format=auto/${key}`
 			: key;
 	return new URL(path, R2_PUBLIC_URL).href;
+}
+
+export function getGuideUrl(lang: string, slug: string) {
+	return new URL(`guides/${lang}/${slug}.pdf`, R2_FILES_URL).href;
 }
 
 function getGalleryCover(gallery: CollectionEntry<'galleries'> | undefined, width = COVER_WIDTH) {

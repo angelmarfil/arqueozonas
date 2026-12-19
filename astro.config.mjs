@@ -24,6 +24,7 @@ export default defineConfig({
           SITE_TITLE: envField.string({ context: "client", access: "public", default: "Arqueozonas MX" }),
           TITLE_DELIMITER: envField.string({ context: "client", access: "public", default: "|" }),
           R2_PUBLIC_URL: envField.string({ context: "server", access: "public", url: true, default: "https://pub-943f8dc39de9413eb77121b2bed8a963.r2.dev" }),
+          R2_FILES_URL: envField.string({ context: "server", access: "public", url: true, default: "https://files.arqueozonas.mx" }),
           IMAGE_TRANSFORMS: envField.boolean({ context: "server", access: "public", default: false }),
           LIGHTGALLERY_LICENSE_KEY: envField.string({ context: "client", access: "public", optional: true }),
       }

@@ -71,8 +71,6 @@ src/
 ├── lib/
 ├── loaders/      INAH visitor statistics loader
 └── pages/        Spanish routes at the root, English under /en
-public/
-└── guides/       PDF guides (es/ and en/)
 ```
 
 ## Adding content
