@@ -1,8 +1,11 @@
+import { get } from 'node:https';
 import type { Loader } from 'astro/loaders';
 import states from '../data/states.json';
 import { normalizeName } from '../lib/visitor-matching';
 
+const INAH_DATA = 'https://datos.inah.gob.mx/sites/default/files/conjuntos/datos';
 const PACKAGE_API = 'https://www.datos.gob.mx/api/3/action/package_show';
+const INAH_TIMEOUT = 90_000;
 const TIMEOUT = 30_000;
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -84,7 +87,28 @@ function parseRecords(text: string) {
 	}));
 }
 
-async function download(packageId: string) {
+function getText(url: string, signal: AbortSignal) {
+	return new Promise<string>((resolve, reject) => {
+		get(url, { signal }, (response) => {
+			if (response.statusCode !== 200) {
+				response.resume();
+				reject(new Error(`${url} returned ${response.statusCode}`));
+				return;
+			}
+			let body = '';
+			response.setEncoding('utf8');
+			response.on('data', (chunk) => (body += chunk));
+			response.on('end', () => resolve(body));
+			response.on('error', reject);
+		}).on('error', reject);
+	});
+}
+
+async function downloadInah(file: string) {
+	return parseRecords(await getText(`${INAH_DATA}/${file}`, AbortSignal.timeout(INAH_TIMEOUT)));
+}
+
+async function downloadDatosGobMx(packageId: string) {
 	const signal = AbortSignal.timeout(TIMEOUT);
 	const api = await fetch(`${PACKAGE_API}?id=${packageId}`, { signal });
 	if (!api.ok) throw new Error(`datos.gob.mx returned ${api.status}`);
@@ -96,23 +120,29 @@ async function download(packageId: string) {
 	return parseRecords(await csv.text());
 }
 
-export function inahVisitorsLoader(packageId: string): Loader {
+export function inahVisitorsLoader(inahFile: string, packageId: string): Loader {
 	return {
 		name: 'inah-visitors',
 		load: async ({ store, logger, parseData, generateDigest }) => {
-			let records: Awaited<ReturnType<typeof download>>;
+			let records: ReturnType<typeof parseRecords>;
 			try {
-				records = await download(packageId);
-			} catch (error) {
-				logger.warn(`${packageId}: ${error}. Keeping ${store.keys().length} cached records.`);
-				return;
+				records = await downloadInah(inahFile);
+				logger.info(`${inahFile}: ${records.length} records from datos.inah.gob.mx`);
+			} catch (inahError) {
+				logger.warn(`${inahFile}: ${inahError}. Trying datos.gob.mx.`);
+				try {
+					records = await downloadDatosGobMx(packageId);
+					logger.info(`${packageId}: ${records.length} records from datos.gob.mx`);
+				} catch (error) {
+					logger.warn(`${packageId}: ${error}. Keeping ${store.keys().length} cached records.`);
+					return;
+				}
 			}
 			store.clear();
 			for (const { id, ...record } of records) {
 				const data = await parseData({ id, data: record });
 				store.set({ id, data, digest: generateDigest(data) });
 			}
-			logger.info(`${packageId}: ${records.length} records`);
 		},
 	};
 }

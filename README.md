@@ -18,7 +18,7 @@ Arqueozonas is a static website, in Spanish and English, covering the archaeolog
 - An interactive map with location and site boundary
 - A photo gallery with image credits
 - 3D models from Sketchfab and links to virtual tours
-- Visitor statistics from INAH's open data on [datos.gob.mx](https://www.datos.gob.mx)
+- Visitor statistics from INAH's open data on [datos.inah.gob.mx](https://datos.inah.gob.mx/datos-abiertos), with [datos.gob.mx](https://www.datos.gob.mx) as a fallback
 - Downloadable PDF guides, when available
 
 Every page also has a Markdown version (`index.md`), and the site publishes [`llms.txt`](https://arqueozonas.mx/llms.txt) for LLMs and AI agents.
@@ -53,7 +53,7 @@ The site runs at `http://localhost:4321`.
 | `pnpm preview` | Preview the build locally                      |
 | `pnpm astro`   | Run Astro CLI commands, like `astro check`     |
 
-Visitor statistics are downloaded from datos.gob.mx during the build, so it needs network access.
+Visitor statistics are downloaded from datos.inah.gob.mx (or datos.gob.mx as a fallback) during the build, so it needs network access.
 
 ## Project structure
 

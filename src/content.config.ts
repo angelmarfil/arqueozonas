@@ -146,12 +146,12 @@ const visitorRecord = z.object({
 });
 
 const siteVisitors = defineCollection({
-    loader: inahVisitorsLoader("visitantes_zonas_arqueologicas"),
+    loader: inahVisitorsLoader("INAH_visitantes_zonas_general.csv", "visitantes_zonas_arqueologicas"),
     schema: visitorRecord,
 });
 
 const museumVisitors = defineCollection({
-    loader: inahVisitorsLoader("visitantes_museos_abiertos_publico"),
+    loader: inahVisitorsLoader("INAH_visitantes_museos_general.csv", "visitantes_museos_abiertos_publico"),
     schema: visitorRecord,
 });
 
